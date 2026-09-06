@@ -1,0 +1,25 @@
+{
+  "name": "lockerline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "node tools/dev.ts",
+    "dev:fresh": "node tools/dev.ts --fresh",
+    "test": "node tools/test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "node tools/check.ts",
+    "e2e": "playwright test",
+    "load": "node tools/load.ts",
+    "db": "node tools/db.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.19.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "includes": ["packages/**", "services/**", "tools/**", "tests/**", "web/**", "*.ts", "!**/data"]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100, "lineEnding": "auto" },
+  "linter": {
+    "rules": { "style": { "noNonNullAssertion": "off" }, "suspicious": { "noExplicitAny": "off" } }
+  }
+}
