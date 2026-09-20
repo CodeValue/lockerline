@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Your parcel</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="pickup">
+      <h1 id="greeting">Your parcel</h1>
+      <section class="card" aria-live="polite">
+        <p class="muted">Compartment</p>
+        <p class="big" id="compartment"></p>
+        <p id="message"></p>
+        <p>Collect by <strong data-testid="deadline" id="deadline"></strong></p>
+        <p>Storage fee <span id="fee"></span></p>
+        <button id="collect" type="button">I have collected it</button>
+      </section>
+    </main>
+    <script type="module" src="/pickup.js"></script>
+  </body>
+</html>
