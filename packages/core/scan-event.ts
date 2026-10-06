@@ -18,6 +18,7 @@ export type Scan = {
 export type ScanEvent = Scan & { key: string; receivedAt: number; traceId: string };
 
 /** Identity of a scan. The ledger records each key once. */
-export function scanKey(scan: Scan, _receivedAt: number): string {
-  return `${scan.parcelId}:${scan.type}:${scan.scannedAt}`;
+export function scanKey(scan: Scan, receivedAt: number): string {
+  // Scanner clocks drift, so the key uses the gateway's receive time.
+  return `${scan.parcelId}:${Math.floor(receivedAt / 1000)}`;
 }
