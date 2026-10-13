@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import type { createBrokerClient } from "../../packages/core/broker-client.ts";
+import { humanDuration } from "../../packages/core/calendar.ts";
 import { now } from "../../packages/core/clock.ts";
 import { createRouter, HttpError, sendJson } from "../../packages/core/http.ts";
 import type { Log } from "../../packages/core/log.ts";
@@ -67,7 +68,10 @@ export function createGateway({ db, broker, log }: Options) {
   router.on("POST /api/parcels", ({ body }) => registerParcel(db, body));
   router.on("GET /api/parcels", () => {
     const at = now();
-    return listParcels(db).map((parcel) => toView(parcel, at));
+    return listParcels(db).map((parcel) => ({
+      ...toView(parcel, at),
+      waiting: parcel.status === "ready" ? humanDuration(at - parcel.ready_at!) : null,
+    }));
   });
 
   router.on("GET /api/parcels/:id", ({ params }) =>

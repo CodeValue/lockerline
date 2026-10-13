@@ -10,6 +10,7 @@ for (const parcel of parcels) {
     parcel.recipient,
     parcel.status,
     parcel.compartmentId ?? "-",
+    parcel.waiting ?? "-",
     dateTime(parcel.pickupDeadline),
     shekels(parcel.storageFee),
   ];
