@@ -7,6 +7,7 @@ import { now } from "../../packages/core/clock.ts";
 import { createRouter, HttpError, sendJson } from "../../packages/core/http.ts";
 import type { Log } from "../../packages/core/log.ts";
 import { type Scan, scanKey } from "../../packages/core/scan-event.ts";
+import { setOutOfService } from "../../packages/domain/allocator.ts";
 import type { Db } from "../../packages/domain/db.ts";
 import { storageFee } from "../../packages/domain/fees.ts";
 import { compensateOutage } from "../../packages/domain/outage.ts";
@@ -92,6 +93,13 @@ export function createGateway({ db, broker, log }: Options) {
   router.on("POST /api/lockers/:id/outage", ({ params, body }) =>
     compensateOutage(db, params.id!, Number(body.hours)).map((p) => p.id),
   );
+
+  router.on("POST /api/compartments/:id/out-of-service", ({ params, body }) => {
+    if (!setOutOfService(db, params.id!, body.outOfService !== false)) {
+      throw new HttpError(404, "No such compartment");
+    }
+    log.info("compartment service state", { compartmentId: params.id, ...body });
+  });
 
   return router;
 }
