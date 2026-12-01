@@ -11,10 +11,11 @@ type Options = {
   broker: ReturnType<typeof createBrokerClient>;
   ledger: Ledger;
   log: Log;
+  concurrency: number;
 };
 
 /** Pulls scan events from the broker and records each one once. */
-export function startWorker({ broker, ledger, log }: Options) {
+export function startWorker({ broker, ledger, log, concurrency }: Options) {
   let running = true;
 
   const handle = async (event: ScanEvent) => {
@@ -31,10 +32,16 @@ export function startWorker({ broker, ledger, log }: Options) {
   const loop = async () => {
     while (running) {
       const messages = await broker.lease(BATCH, VISIBILITY_MS).catch(() => []);
-      for (const message of messages) {
-        await handle(message.body);
-        await broker.ack(message.id);
-      }
+      const queue = [...messages];
+      const drain = async () => {
+        for (let message = queue.shift(); message; message = queue.shift()) {
+          await handle(message.body);
+          await broker.ack(message.id);
+        }
+      };
+      await Promise.all(Array.from({ length: concurrency }, drain)).catch((error) =>
+        log.error("batch failed", { error: String(error) }),
+      );
       if (messages.length === 0) await new Promise((resolve) => setTimeout(resolve, 50));
     }
   };

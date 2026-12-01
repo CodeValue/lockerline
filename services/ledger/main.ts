@@ -8,4 +8,5 @@ startWorker({
   broker: createBrokerClient(config.brokerPort),
   ledger: openLedger(dataPath("ledger.db")),
   log: createLog("ledger"),
+  concurrency: config.ledgerConcurrency,
 });
