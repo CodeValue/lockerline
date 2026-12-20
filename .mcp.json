@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "tracker": {
+      "command": "node",
+      "args": [
+        "tools/mcp/server.mjs",
+        "tracker"
+      ]
+    },
+    "wiki": {
+      "command": "node",
+      "args": [
+        "tools/mcp/server.mjs",
+        "wiki"
+      ]
+    },
+    "metrics": {
+      "command": "node",
+      "args": [
+        "tools/mcp/server.mjs",
+        "metrics"
+      ]
+    },
+    "flags": {
+      "command": "node",
+      "args": [
+        "tools/mcp/server.mjs",
+        "flags"
+      ]
+    },
+    "billing-rules": {
+      "command": "node",
+      "args": [
+        "tools/mcp/server.mjs",
+        "billing-rules"
+      ]
+    }
+  }
+}
