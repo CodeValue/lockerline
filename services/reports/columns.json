@@ -1,0 +1,5 @@
+{
+  "Age": ["days", "at", "ready_at"],
+  "To deadline": ["days", "pickup_deadline", "at"],
+  "Locker": ["text", "locker"]
+}

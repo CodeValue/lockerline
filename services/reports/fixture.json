@@ -1,0 +1,57 @@
+{
+  "at": 1797760800000,
+  "rows": [
+    {
+      "id": "R-01",
+      "locker": "TLV1",
+      "created_iso": "2026-12-14T10:00:00Z",
+      "ready_iso": "2026-12-16T10:00:00Z",
+      "ready_at": 1797415200000,
+      "pickup_deadline": 1797674400000,
+      "collected_at": 1797501600000,
+      "sent_s": 1797242400
+    },
+    {
+      "id": "R-02",
+      "locker": "TLV1",
+      "created_iso": "2026-12-15T07:30:00Z",
+      "ready_iso": "2026-12-17T09:00:00Z",
+      "ready_at": 1797498000000,
+      "pickup_deadline": 1797757200000,
+      "collected_at": null,
+      "sent_s": 1797319800
+    },
+    {
+      "id": "R-03",
+      "locker": "HFA1",
+      "created_iso": "2026-12-19T10:00:00Z",
+      "ready_iso": "2026-12-20T10:00:00Z",
+      "ready_at": 1797760800000,
+      "pickup_deadline": 1798020000000,
+      "collected_at": null,
+      "sent_s": 1797674400
+    },
+    {
+      "id": "R-04",
+      "locker": "HFA1",
+      "created_iso": "2026-12-10T12:00:00Z",
+      "ready_iso": "2026-12-12T12:00:00Z",
+      "ready_at": 1797076800000,
+      "pickup_deadline": 1797336000000,
+      "collected_at": 1797382800000,
+      "returned_at": 1797422400000,
+      "sent_s": 1796904000
+    },
+    {
+      "id": "R-05",
+      "locker": "TLV1",
+      "created_iso": "2026-12-18T22:15:00Z",
+      "ready_iso": "2026-12-18T06:00:00Z",
+      "ready_at": 1797573600000,
+      "pickup_deadline": 1797660000000,
+      "collected_at": 1797620400000,
+      "returned_at": 1797760800000,
+      "sent_s": 1797632100
+    }
+  ]
+}
