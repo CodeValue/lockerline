@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(npm run check*)", "Bash(npm test*)", "Bash(node tools/*)", "Bash(git diff *)"],
+    "deny": ["Read(./.env)", "Bash(rm -rf *)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "node .claude/hooks/guard-migrations.mjs" }]
+      }
+    ]
+  }
+}

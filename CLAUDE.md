@@ -20,6 +20,8 @@ Rules that are not obvious from the code:
 - Money is an integer number of agorot
 - Migrations are append-only: never edit one that is on `main`
 
+Team conventions are in `@docs/conventions.md` and apply to every change.
+
 Words we use: see `GLOSSARY.md`. Decisions: `docs/adr/`.
 
 ## Agent skills
